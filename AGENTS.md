@@ -8,8 +8,8 @@ and remapped through `remappings.txt` instead of git submodules.
 - `solc` is pinned to `0.8.37` (`auto_detect_solc = false`). The EVM target is unpinned, so it follows the installed
   Foundry's default (`osaka` as of Foundry 1.8); check the effective value with `forge config | grep evm_version`, and
   set `evm_version` in `foundry.toml` before deploying to a chain that lacks that hard fork.
-- Pinned versions live in `package.json` (Forge Std, OpenZeppelin Contracts, Prettier, Solhint) and `foundry.toml`
-  (compiler, optimizer, fuzz, formatter).
+- Dependency versions live in `package.json` (Forge Std, OpenZeppelin Contracts, Prettier, Solhint). Compiler,
+  optimizer, fuzz, and formatter settings live in `foundry.toml`.
 
 ## Commands
 
@@ -41,7 +41,7 @@ and remapped through `remappings.txt` instead of git submodules.
 - **Fork tests**: read `API_KEY_ALCHEMY` (used by the `mainnet` RPC alias) and silently pass when it is unset. CI
   provides the key and a weekly-rotating `FOUNDRY_FUZZ_SEED` to limit RPC usage.
 - **Scripts**: inherit `BaseScript` and use its `broadcast` modifier. The broadcaster is `$ETH_FROM`, else derived from
-  `$MNEMONIC`, else a test mnemonic so scripts compile without env vars. Browser-wallet scripts (`DeployBrowser.s.sol`)
+  `$MNEMONIC`, else a test mnemonic so scripts run without env vars. Browser-wallet scripts (`DeployBrowser.s.sol`)
   inherit Forge Std's `Script` directly and call `vm.startBroadcast()` without an address.
 - **Adding dependencies**: `bun install <pkg>` (or `bun install github:user/repo#tag`), then add
   `name/=node_modules/name/` to `remappings.txt`. Do not use git submodules.

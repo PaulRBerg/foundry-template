@@ -9,9 +9,7 @@
 [license]: https://opensource.org/licenses/MIT
 [license-badge]: https://img.shields.io/badge/License-MIT-blue.svg
 
-A Foundry-based template for developing Solidity smart contracts, with sensible defaults. Dependencies are managed as
-Node.js packages via [Bun](https://bun.sh) rather than git submodules, and the template ships preconfigured with Forge
-Std, OpenZeppelin Contracts, Prettier, and Solhint.
+A Foundry-based template for developing Solidity smart contracts, with sensible defaults.
 
 ## What's Inside
 

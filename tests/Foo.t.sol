@@ -27,7 +27,6 @@ contract FooTest is Test {
     /// @dev A function invoked before each test case is run.
     /// @notice Initializes the contract-under-test.
     function setUp() public virtual {
-        // Instantiate the contract-under-test.
         foo = new Foo();
     }
 
@@ -50,7 +49,7 @@ contract FooTest is Test {
     }
 
     /// @dev Fork test that runs against an Ethereum Mainnet fork. For this to work, you need to set `API_KEY_ALCHEMY`
-    /// in your environment You can get an API key for free at https://alchemy.com.
+    /// in your environment. You can get an API key for free at https://alchemy.com.
     /// @notice Checks a known USDC balance on an Ethereum Mainnet fork.
     function testFork_Example() external {
         // Silently pass this test if there is no API key.
