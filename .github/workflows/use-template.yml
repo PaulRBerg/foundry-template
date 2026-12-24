@@ -23,7 +23,7 @@ jobs:
 
       - name: "Add rename summary"
         run: |
-          echo "## Commit result" >> $GITHUB_STEP_SUMMARY
+          echo "## Rename result" >> $GITHUB_STEP_SUMMARY
           echo "✅ Passed" >> $GITHUB_STEP_SUMMARY
 
       - name: "Remove files not needed in the user's copy of the template"
